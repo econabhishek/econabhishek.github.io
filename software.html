@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CV · Abhishek Arora</title>
+<title>Software · Abhishek Arora</title>
 <style>
 :root{
   --lh:28px;                 /* one ruled line; every vertical size is a multiple */
@@ -145,7 +145,7 @@ h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase
 .sw .tagl{font-style:italic;color:var(--ink-soft)}
 .sw ul{list-style:none;font-size:15px}
 .sw li::before{content:"–  ";color:var(--red)}
-.sw code{display:inline-block;font:12.5px/var(--lh) var(--mono);padding:0 8px;background:rgba(28,46,120,.07)}
+.sw code{display:block;width:fit-content;height:var(--lh);font:12.5px/var(--lh) var(--mono);padding:0 8px;background:rgba(28,46,120,.07)}
 .sw .lk{font:12px/var(--lh) var(--mono)}
 .sw .lk a{margin-right:14px}
 @media (max-width:640px){.sw{grid-template-columns:1fr}}
@@ -158,21 +158,6 @@ h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase
 .sheet.can-scroll .more{opacity:1;transform:none;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(3px)}90%{transform:none}}
 @media (prefers-reduced-motion:reduce){.sheet.can-scroll .more{animation:none}}
-
-
-.cvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.cvline{margin-top:var(--lh);height:var(--lh);line-height:var(--lh)}
-.mini{display:inline-block;vertical-align:-3px;margin-right:10px;text-decoration:none}
-.mini small{color:var(--ink-soft);font-size:11px}
-.mini:hover{text-decoration:underline}
-.ico{position:relative;display:inline-block;width:14px;height:18px;background:#fffdf6;box-shadow:0 0 0 1px var(--ink),2px 2px 0 0 rgba(28,46,120,.25)}
-.ico::after{content:"";position:absolute;left:3px;right:3px;top:5px;height:7px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 3px)}
-.sum{max-width:680px}
-.cvl .yr{font:13px/var(--lh) var(--mono);color:var(--ink-soft);box-shadow:inset -1px 0 0 var(--margin)}
-.cvl .it{font-weight:600}
-.cvl .by{font-size:15px;color:var(--ink-soft)}
-h3.coll{font:600 12px/var(--lh) var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:var(--lh);color:var(--ink)}
-.cvline{margin-top:var(--lh);height:var(--lh);line-height:var(--lh)}
 .tabs a.back{background:#d8bf8a!important;color:#1c2e78!important;margin-left:14px;top:0!important;z-index:1}
 .tabs a.back.cur{z-index:9}
 .sheet.can-scroll .more{pointer-events:auto;cursor:pointer}
@@ -208,7 +193,7 @@ h3.coll{font:600 12px/var(--lh) var(--mono);letter-spacing:.1em;text-transform:u
 </head>
 <body>
 <div class="file">
-<nav class="tabs"><a href="index.html">Cover</a><a href="research.html">Economics</a><a href="cs.html">CS &amp; AI</a><a href="software.html">Software</a><a href="maps.html">Maps</a><a href="cv.html" class="cur">CV</a><a href="back.html" class="back">Reach out</a></nav>
+<nav class="tabs"><a href="index.html">Cover</a><a href="research.html">Economics</a><a href="cs.html">CS &amp; AI</a><a href="software.html" class="cur">Software</a><a href="maps.html">Maps</a><a href="CV.html">CV</a><a href="contact.html" class="back">Reach out</a></nav>
 <main class="sheet">
 <svg class="tag" viewBox="0 0 64 260" aria-hidden="true">
   <defs>
@@ -251,45 +236,47 @@ h3.coll{font:600 12px/var(--lh) var(--mono);letter-spacing:.1em;text-transform:u
 </header>
 
 
-<h2>Curriculum vitae</h2>
-<p class="cvline"><a class="mini" href="https://www.dropbox.com/s/oxr6pj6yskpautr/CV%20Abhishek%20Arora_2022.pdf?dl=0"><span class="ico"></span></a>My full academic CV is available as a PDF: <a href="https://www.dropbox.com/s/oxr6pj6yskpautr/CV%20Abhishek%20Arora_2022.pdf?dl=0">download the full CV here</a>.</p>
-
-<h3 class="coll">Education</h3>
-<div class="ledger cvl" style="grid-template-columns:96px 1fr">
-  <div class="hd">Years</div><div class="hd">Degree</div>
-  <div class="yr">2024–</div><div><span class="it">Ph.D. in Economics, Harvard University</span></div>
-  <div class="yr">2018–2020</div><div><span class="it">M.A. in Economics, Delhi School of Economics</span></div>
-  <div class="yr">2015–2018</div><div><span class="it">Bachelor of Management Studies (Finance)</span><div class="by">Shaheed Sukhdev College of Business Studies, University of Delhi</div></div>
-</div>
-
-<h3 class="coll">Employment</h3>
-<div class="ledger cvl" style="grid-template-columns:96px 1fr">
-  <div class="hd">Years</div><div class="hd">Position</div>
-  <div class="yr">2022–2024</div><div><span class="it">Predoctoral Fellow, Harvard University</span><div class="by">with Melissa Dell</div></div>
-  <div class="yr">2024</div><div><span class="it">Research Assistant, Harvard University</span><div class="by">with Edward Glaeser</div></div>
-  <div class="yr">2024</div><div><span class="it">Research Assistant, Harvard University</span><div class="by">with Eliana La Ferrara</div></div>
-  <div class="yr">2021–2022</div><div><span class="it">Consultant, World Bank</span><div class="by">with Vijayendra Rao</div></div>
-  <div class="yr">2020–2021</div><div><span class="it">Research Assistant, Indian Statistical Institute, Delhi</span><div class="by">with Farzana Afridi</div></div>
-  <div class="yr">2020</div><div><span class="it">Research Assistant, King’s College London</span><div class="by">with Amrita Dhillon and Louise Tillin</div></div>
-  <div class="yr">2019–2020</div><div><span class="it">Research Assistant, Delhi School of Economics</span><div class="by">with J. V. Meenakshi</div></div>
-</div>
-
-<h3 class="coll">Conferences &amp; presentations</h3>
-<div class="ledger cvl" style="grid-template-columns:96px 1fr">
-  <div class="hd">Years</div><div class="hd">Venue</div>
-  <div class="yr">2025</div><div><span class="it">AI + Economics Workshop, ETH Zurich</span></div>
-  <div class="yr">2024</div><div><span class="it">19th Annual Conference on Economic Growth and Development, ISI Delhi</span></div>
-  <div class="yr">2023</div><div><span class="it">CSAE Conference, University of Oxford</span></div>
-  <div class="yr">2023</div><div><span class="it">NEUDC, Harvard University</span></div>
-  <div class="yr">2023</div><div><span class="it">18th Annual Conference on Economic Growth and Development, ISI Delhi</span></div>
-</div>
+<h2>Research software</h2>
+<article class="sw">
+  <figure class="shot"><img src="https://linktransformer.github.io/assets/site/Linkktransformers_demo_example.png" alt="LinkTransformer merge example" loading="lazy"></figure>
+  <div class="txt">
+    <h3>LinkTransformer</h3>
+    <p class="tagl">AI-powered dataframe operations in two lines of code.</p>
+    <p>A Python package for semantic record linkage, deduplication, clustering and classification of tabular data. It wraps transformer and embedding models in familiar pandas-style calls, and can train and share custom linkage models.</p>
+    <ul><li>Semantic merges (1:1, 1:m, m:1) and top-k candidate retrieval</li><li>LLM adjudication of candidate matches, with confidence</li><li>Deduplication, clustering and row-level LLM transformations</li><li>Train and share models through the Hugging Face Hub</li></ul>
+    <code>$ pip install linktransformer</code>
+    <div class="lk"><a href="https://linktransformer.github.io/">Website</a><a href="https://linktransformer.readthedocs.io/en/latest/">Docs</a><a href="https://github.com/dell-research-harvard/linktransformer">GitHub</a><a href="https://pypi.org/project/linktransformer/">PyPI</a><a href="https://arxiv.org/abs/2309.00789">Paper</a></div>
+  </div>
+</article>
+<article class="sw">
+  <figure class="shot"><img src="https://github.com/dell-research-harvard/effocr/raw/main/misc/arch.png" alt="EffOCR architecture compared with sequence-to-sequence OCR" loading="lazy"></figure>
+  <div class="txt">
+    <h3>EffOCR</h3>
+    <p class="tagl">Sample-efficient OCR for digitizing documents at scale.</p>
+    <p>An OCR architecture that treats text recognition as image retrieval rather than sequence prediction. A localizer finds characters or words; a recognizer matches each glyph against learned embeddings. This makes it cheap to train on new documents and fast to run on CPUs.</p>
+    <ul><li>Trains on a few labelled documents plus synthetic glyphs</li><li>Detectron2, MMDetection or YOLOv5 localizers</li><li>Fast multithreaded ONNX inference on CPU</li><li>Install from PyPI as efficient-ocr</li></ul>
+    <code>$ pip install efficient-ocr</code>
+    <div class="lk"><a href="https://effocr.github.io/">Docs</a><a href="https://github.com/dell-research-harvard/efficient_ocr">GitHub</a><a href="https://pypi.org/project/efficient-ocr/">PyPI</a><a href="https://aclanthology.org/2023.emnlp-demo.52/">Paper</a></div>
+  </div>
+</article>
+<article class="sw">
+  <figure class="shot typed"><div><b>data.gov.in</b><span>search → inspect → get_data()</span><span>&gt; 100,000 APIs</span></div></figure>
+  <div class="txt">
+    <h3>datagovindia</h3>
+    <p class="tagl">R and Python access to India's Open Government Data platform.</p>
+    <p>A client for data.gov.in that lets researchers search more than 100,000 government APIs, inspect their fields, and pull results straight into a data frame, with filters, sorting and field selection.</p>
+    <ul><li>Search the catalogue of APIs and resources</li><li>Inspect fields and metadata before downloading</li><li>Fetch filtered data as a data frame, or export CSV, JSON or XLSX from the command line</li></ul>
+    <code>$ pip install datagovindia</code>
+    <div class="lk"><a href="https://econabhishek.github.io/datagovindia/">Docs</a><a href="https://github.com/econabhishek/datagovindia">GitHub (R)</a><a href="https://pypi.org/project/datagovindia/">PyPI</a><a href="datagovindia_blog.html">Tutorial</a></div>
+  </div>
+</article>
 
 <div class="end"></div>
 </div></div>
 </main>
 </div>
 <script>
-const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','CV.html','contact.html'];
 const idx=p=>Math.max(0,ORDER.indexOf(p.split('/').pop()||'index.html'));
 addEventListener('pagereveal',e=>{
   if(!e.viewTransition) return;
@@ -305,7 +292,7 @@ sc.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);ad
 </script>
 <script>
 (()=>{
-const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','CV.html','contact.html'];
 const here=location.pathname.split('/').pop()||'index.html', i=Math.max(0,ORDER.indexOf(here));
 const sc=document.querySelector('.scroller');
 const step=()=>sc?Math.round(sc.clientHeight*0.8/28)*28:0;

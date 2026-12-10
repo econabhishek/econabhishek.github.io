@@ -207,7 +207,7 @@ h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase
 </head>
 <body>
 <div class="file">
-<nav class="tabs"><a href="index.html">Cover</a><a href="research.html">Economics</a><a href="cs.html">CS &amp; AI</a><a href="software.html">Software</a><a href="maps.html" class="cur">Maps</a><a href="cv.html">CV</a><a href="back.html" class="back">Reach out</a></nav>
+<nav class="tabs"><a href="index.html">Cover</a><a href="research.html">Economics</a><a href="cs.html">CS &amp; AI</a><a href="software.html">Software</a><a href="maps.html" class="cur">Maps</a><a href="CV.html">CV</a><a href="contact.html" class="back">Reach out</a></nav>
 <main class="sheet">
 <svg class="tag" viewBox="0 0 64 260" aria-hidden="true">
   <defs>
@@ -255,29 +255,29 @@ h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase
 
 <h3 class="coll">Collection 01 · Old Delhi (Shahjahanabad)</h3>
 <article class="exp">
-  <a class="clip big" href="../old-delhi-map/"><img src="../old-delhi-map/delhi_before_siege_illustration.webp" alt="The City of Delhi Before the Siege, 1858 engraving"></a>
+  <a class="clip big" href="old-delhi-map/"><img src="old-delhi-map/delhi_before_siege_illustration.webp" alt="The City of Delhi Before the Siege, 1858 engraving"></a>
   <div>
-    <h4><a href="../old-delhi-map/">Delhi Before the Siege</a></h4>
+    <h4><a href="old-delhi-map/">Delhi Before the Siege</a></h4>
     <dl>
       <dt>Date</dt><dd>16 January 1858</dd>
       <dt>Source</dt><dd>Full-page wood engraving, <i>The Illustrated London News</i> (public domain)</dd>
       <dt>Method</dt><dd>Aligned to the modern city using landmarks from the engraving's key; a smooth perspective warp follows the artist's changing viewpoint</dd>
       <dt>Explore</dt><dd>Blend in today's map, search present-day places, or paste coordinates to find them on the engraving</dd>
     </dl>
-    <div class="lk"><a href="../old-delhi-map/">Open viewer →</a><a href="https://commons.wikimedia.org/wiki/File:Delhi-lond-illust-1858.jpg">Source image</a><a href="https://sarmaya.in/objects/etchings-engravings/the-city-of-delhi-before-the-seige/">Sarmaya entry</a></div>
+    <div class="lk"><a href="old-delhi-map/">Open viewer →</a><a href="https://commons.wikimedia.org/wiki/File:Delhi-lond-illust-1858.jpg">Source image</a><a href="https://sarmaya.in/objects/etchings-engravings/the-city-of-delhi-before-the-seige/">Sarmaya entry</a></div>
   </div>
 </article>
 <article class="exp">
-  <a class="clip big" href="../delhi-1857-plan/"><img src="../delhi-1857-plan/historic-map.webp" alt="Plan of Delhi and the British positions, 1857"></a>
+  <a class="clip big" href="delhi-1857-plan/"><img src="delhi-1857-plan/historic-map.webp" alt="Plan of Delhi and the British positions, 1857"></a>
   <div>
-    <h4><a href="../delhi-1857-plan/">Delhi and the British Positions</a></h4>
+    <h4><a href="delhi-1857-plan/">Delhi and the British Positions</a></h4>
     <dl>
       <dt>Date</dt><dd>24 October 1857</dd>
       <dt>Source</dt><dd>Military plan, <i>The Illustrated London News</i>, showing positions up to 31 July 1857</dd>
       <dt>Method</dt><dd>Georeferenced from surviving gates and landmarks; the alignment is approximate</dd>
       <dt>Explore</dt><dd>Blend the plan with the modern city and look up any present-day place</dd>
     </dl>
-    <div class="lk"><a href="../delhi-1857-plan/">Open viewer →</a><a href="https://commons.wikimedia.org/wiki/File:Delhi_1857_map.png">Source image</a></div>
+    <div class="lk"><a href="delhi-1857-plan/">Open viewer →</a><a href="https://commons.wikimedia.org/wiki/File:Delhi_1857_map.png">Source image</a></div>
   </div>
 </article>
 
@@ -286,7 +286,7 @@ h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase
 </main>
 </div>
 <script>
-const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','CV.html','contact.html'];
 const idx=p=>Math.max(0,ORDER.indexOf(p.split('/').pop()||'index.html'));
 addEventListener('pagereveal',e=>{
   if(!e.viewTransition) return;
@@ -302,7 +302,7 @@ sc.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);ad
 </script>
 <script>
 (()=>{
-const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','CV.html','contact.html'];
 const here=location.pathname.split('/').pop()||'index.html', i=Math.max(0,ORDER.indexOf(here));
 const sc=document.querySelector('.scroller');
 const step=()=>sc?Math.round(sc.clientHeight*0.8/28)*28:0;
