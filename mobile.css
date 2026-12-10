@@ -31,3 +31,15 @@
   .contact dl{grid-template-columns:clamp(64px,21vw,96px) minmax(0,1fr)}
   .contact dd{min-width:0;overflow-wrap:anywhere}
 }
+/* Ruled-line alignment on phones: every block must be a whole number of 28px lines */
+@media (max-width:640px){
+  header{height:auto!important;min-height:calc(var(--lh)*3);padding-top:var(--lh)!important;padding-bottom:0!important;box-sizing:border-box}
+  header .name{line-height:var(--lh)}
+  .shot{margin-top:0!important}
+  .cvline .mini{vertical-align:top}
+  .cvline{line-height:var(--lh)!important}
+}
+/* Cover: let the Contents links wrap onto a second line on narrow phones */
+@media (max-width:640px){
+  .field>div{display:flex;flex-wrap:wrap;row-gap:2px;min-width:0;line-height:1.6}
+}
