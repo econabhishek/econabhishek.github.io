@@ -1,0 +1,33 @@
+/* Phone layout: scales with the screen width (320–640px). Desktop is untouched. */
+@media (max-width:640px){
+  :root{--padL:clamp(30px,9.5vw,40px);--padR:clamp(12px,4.5vw,22px)}
+  .page{padding:0 var(--padR) 0 var(--padL)!important}
+  .name{font-size:clamp(22px,7vw,26px)}
+  .scroller p,.scroller li,.scroller .ttl{overflow-wrap:break-word}
+  .scroller a{overflow-wrap:anywhere}
+  /* ledgers: drop the header row, keep a small hanging number, text starts flush */
+  .ledger{grid-template-columns:clamp(18px,6vw,24px) minmax(0,1fr)!important}
+  .ledger .hd{display:none!important}
+  .ledger>div{padding:0 0 0 8px!important;min-width:0}
+  .ledger .no{padding:0!important;text-align:left;box-shadow:none!important}
+  .ledger .st{grid-column:2}
+  .ledger .lk a{display:inline-block;margin-right:12px}
+  /* CV: years sit above each entry */
+  .ledger.cvl{grid-template-columns:minmax(0,1fr)!important}
+  .ledger.cvl>div{padding:0!important}
+  .ledger.cvl .yr{box-shadow:none!important;text-align:left}
+  .ledger.cvl .yr+div{margin-bottom:0}
+  /* lists: wrapped lines line up under the first word */
+  .sw li{padding-left:1.1em;text-indent:-1.1em}
+  .sw code{max-width:100%;overflow-x:auto}
+  .sw img{max-width:100%;object-fit:contain}
+  .scroller img{max-width:100%}
+}
+/* Covers: let the pasted slips shrink with the screen */
+@media (max-width:640px){
+  .cover{padding-right:clamp(12px,4vw,20px)!important;padding-left:clamp(28px,9vw,58px)!important}
+  .cover>*,.slip{min-width:0;max-width:100%}
+  .slip{padding-left:clamp(14px,5vw,30px)!important;padding-right:clamp(12px,4vw,24px)!important}
+  .contact dl{grid-template-columns:clamp(64px,21vw,96px) minmax(0,1fr)}
+  .contact dd{min-width:0;overflow-wrap:anywhere}
+}
