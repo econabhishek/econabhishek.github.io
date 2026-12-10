@@ -43,3 +43,14 @@
 @media (max-width:640px){
   .field>div{display:flex;flex-wrap:wrap;row-gap:2px;min-width:0;line-height:1.6}
 }
+/* Phone tidy-up: every page fills the screen, one tab style, less wasted top space, air between entries */
+@media (max-width:640px){
+  .cover,.sheet{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+  .tabs{gap:0!important}
+  header{min-height:calc(var(--lh)*2)!important}
+  header+h2{margin-top:var(--lh)!important}
+  .ledger>.st{margin-bottom:var(--lh)}
+  .ledger.cvl .yr+div{margin-bottom:var(--lh)}
+  .ledger>:last-child{margin-bottom:0!important}
+  .cover.backc .slip{align-self:center!important}
+}
