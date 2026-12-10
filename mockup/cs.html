@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS &amp; AI · Abhishek Arora</title>
+<style>
+:root{
+  --lh:28px;                 /* one ruled line; every vertical size is a multiple */
+  --paper:#faf5e8; --paper-edge:#ebe0c4;
+  --ink:#1c2e78; --ink-soft:#4a5a9a; --rule:#b4c3df; --margin:#d4847c; --red:#b8332c;
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+
+/* page-turn between pages (cross-document View Transitions; Chrome/Edge/Safari 18+) */
+@view-transition{navigation:auto}
+
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(file){animation-duration:.65s}
+::view-transition-old(file){animation:turn-out .65s cubic-bezier(.45,.05,.3,1) both;transform-origin:left center}
+::view-transition-new(file){animation:none}
+::view-transition-image-pair(file){perspective:1600px}
+@keyframes turn-out{
+  0%{transform:rotateY(0);filter:brightness(1)}
+  60%{filter:brightness(.82)}
+  100%{transform:rotateY(-100deg);filter:brightness(.7)}
+}
+::view-transition-old(file){z-index:2}
+html.back::view-transition-old(file){animation:none}
+html.back::view-transition-new(file){animation:turn-in .65s cubic-bezier(.45,.05,.3,1) both;transform-origin:left center;z-index:2}
+@keyframes turn-in{0%{transform:rotateY(-100deg);filter:brightness(.7)}100%{transform:rotateY(0);filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(file),::view-transition-new(file){animation:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#cfc6b2}
+body{
+  font:17px/var(--lh) var(--serif); color:var(--ink);
+  height:100vh; margin:0; padding:24px; display:grid; place-items:center;
+}
+.sheet{position:relative;height:min(740px,calc(100vh - 94px));
+  background-color:var(--paper);
+  box-shadow:0 0 0 1px var(--paper-edge), 4px 6px 0 -1px #efe6cf, 4px 6px 0 0 #d6c9a6, 0 18px 40px rgba(60,40,10,.28);
+  border-radius:2px 4px 4px 2px}
+.scroller{height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(160,120,50,.06), transparent 30%),
+    radial-gradient(ellipse at 92% 70%, rgba(160,120,50,.05), transparent 28%),
+    radial-gradient(circle at 70% 18%, rgba(150,110,40,.04), transparent 9%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(140,100,40,.10) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, transparent 0 62px, var(--margin) 62px 63px, transparent 63px 66px, var(--margin) 66px 67px, transparent 67px),
+    repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px, transparent 22px var(--lh));
+  background-attachment:local;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.tag{position:absolute;left:6px;top:50%;margin-top:-114px;width:56px;height:228px;pointer-events:none;z-index:1}
+@media (max-width:640px){
+  body{padding:8px;height:auto;display:block}
+  .sheet{height:auto}.scroller{height:auto;overflow:visible}.tag{display:none}}
+.page{padding:0 36px 0 92px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-soft);text-underline-offset:4px}
+
+header{height:calc(var(--lh)*3);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:6px}
+.name{font-size:26px;font-weight:700;text-decoration:none;line-height:var(--lh)}
+nav{display:flex;gap:18px;font:12px/var(--lh) var(--mono);text-transform:uppercase;letter-spacing:.08em}
+nav a{text-decoration:none;color:var(--ink-soft)}
+nav a.cur{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
+
+.hero{display:grid;grid-template-columns:124px 1fr;gap:30px;margin-top:var(--lh)}
+.photo{position:relative;width:112px;height:calc(var(--lh)*5);margin-top:6px;transform:rotate(-1deg)}
+.photo img{width:112px;height:calc(var(--lh)*5 - 4px);object-fit:cover;display:block;
+  border:4px solid #fbf6e8;box-shadow:1px 2px 0 rgba(90,70,30,.25),0 0 0 1px rgba(90,70,30,.12);filter:sepia(.12) saturate(.9)}
+.photo::before,.photo::after{content:"";position:absolute;width:18px;height:18px;background:#3a3a3a;opacity:.85}
+.photo::before{top:-4px;left:-4px;clip-path:polygon(0 0,100% 0,0 100%)}
+.photo::after{bottom:0;right:-4px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.hero p{margin-bottom:var(--lh)}
+.contact{display:flex;flex-wrap:wrap;gap:0 22px;font:13px/var(--lh) var(--mono)}
+
+h2{font:600 12px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.14em;margin-top:calc(var(--lh)*2)}
+
+.ledger{display:grid;grid-template-columns:44px 1fr 132px}
+.ledger > div{padding:0 10px}
+.ledger .hd{font:10.5px/var(--lh) var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.1em}
+.ledger .no{font:13px/var(--lh) var(--mono);color:var(--ink-soft);text-align:right;box-shadow:inset -1px 0 0 var(--margin)}
+.ledger .st{box-shadow:inset 1px 0 0 var(--margin)}
+.ledger .hd.no{color:var(--red)}
+.ledger .ttl{font-weight:600}
+.ledger .by{font-size:15px;color:var(--ink-soft)}
+.ledger .lk{font:12px/var(--lh) var(--mono)}
+.ledger .lk a{margin-right:12px}
+.stamp{display:inline-block;font:600 10px/16px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--ink);padding:0 6px;vertical-align:1px;white-space:nowrap}
+.stamp.fill{background:var(--ink);color:var(--paper)}
+
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:var(--lh) 28px;margin-top:var(--lh)}
+.clip{position:relative;display:block;text-decoration:none;background:#fbf6e8;padding:6px 6px 0;box-shadow:1px 2px 0 rgba(90,70,30,.25)}
+.clip img{width:100%;height:calc(var(--lh)*6 - 6px);object-fit:cover;display:block;filter:sepia(.25)}
+.clip span{display:block;font-size:15px;font-weight:600;padding:0 4px;line-height:var(--lh)}
+.clip small{display:block;font:11px/var(--lh) var(--mono);color:var(--ink-soft);padding:0 4px}
+.clip::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;
+  background:rgba(235,225,190,.75);box-shadow:0 0 0 1px rgba(150,130,80,.15)}
+.end{height:calc(var(--lh)*3)}
+
+@media (max-width:640px){
+  body::before{display:none}
+  body{background-image:radial-gradient(ellipse at center,transparent 55%,rgba(140,100,40,.10) 100%),
+    linear-gradient(90deg,transparent 0 22px,var(--margin) 22px 23px,transparent 23px),
+    repeating-linear-gradient(transparent 0 21px,var(--rule) 21px 22px,transparent 22px var(--lh))}
+  .page{padding:0 16px 0 34px}
+  header{height:auto;padding-top:var(--lh)}
+  .hero{grid-template-columns:1fr}
+  .ledger{grid-template-columns:28px 1fr}.ledger .st{grid-column:2;box-shadow:none}.ledger .hd.st{display:none}
+  .maps{grid-template-columns:1fr}
+}
+
+/* folder: tabs + sheet move together */
+.file{position:relative;width:min(900px,100%);padding-top:46px;view-transition-name:file}
+.tabs{position:absolute;top:0;left:56px;right:0;height:46px;display:flex}
+.tabs a{position:relative;width:112px;height:46px;margin-right:-12px;padding:8px 0 0 20px;
+  font:600 11px/16px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:#2b3b7d;text-decoration:none;border-radius:7px 7px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(120,95,45,.35);z-index:0;transition:transform .15s}
+.tabs a:nth-child(1){background:#d8bf8a;z-index:8;top:0px}
+.tabs a:nth-child(2){background:#9b2a3a;z-index:7;top:0px}
+.tabs a:nth-child(3){background:#1f6b52;z-index:6;top:3px}
+.tabs a:nth-child(4){background:#24508f;z-index:5;top:6px}
+.tabs a:nth-child(5){background:#b9821c;z-index:4;top:9px}
+.tabs a:nth-child(6){background:#5c3b82;z-index:3;top:12px}
+.tabs a:first-child{margin-right:14px}
+.tabs a:not(:first-child){color:#fbf3df;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -6px 8px -6px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.25)}
+.tabs a.cur{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tabs a:hover{transform:translateY(-3px)}
+.tabs a.cur{z-index:9;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),-1px 0 0 rgba(120,95,45,.35),1px 0 0 rgba(120,95,45,.35),0 -1px 0 rgba(120,95,45,.35)}
+.tabs a.cur:hover{transform:none}
+.file > main{position:relative;z-index:2;width:100%}
+@media (max-width:640px){.tabs{left:34px}.tabs a{width:76px;padding-left:10px;font-size:9.5px;letter-spacing:.06em}}
+
+.more{position:absolute;left:50%;bottom:14px;width:34px;height:26px;margin-left:-17px;z-index:4;pointer-events:none;
+  opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+.sheet::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:60px;z-index:3;pointer-events:none;border-radius:0 0 4px 2px;
+  background:linear-gradient(rgba(250,245,232,0),var(--paper) 70%);opacity:0;transition:opacity .25s}
+.sheet.can-scroll::after{opacity:1}
+.sheet.can-scroll .more{opacity:1;transform:none;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(3px)}90%{transform:none}}
+@media (prefers-reduced-motion:reduce){.sheet.can-scroll .more{animation:none}}
+.tabs a.back{background:#d8bf8a!important;color:#1c2e78!important;margin-left:14px;top:0!important;z-index:1}
+.tabs a.back.cur{z-index:9}
+.sheet.can-scroll .more{pointer-events:auto;cursor:pointer}
+.more:hover{filter:brightness(1.4)}
+.more:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---- phone ---- */
+@media (max-width:640px){html,body{overflow-x:hidden}}
+@media (max-width:640px){
+  body{padding:8px !important}
+  .file{padding-top:40px}
+  .tabs{left:0 !important;right:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:40px;padding-right:12px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:0 0 auto;width:auto !important;height:40px !important;margin-right:-6px !important;margin-left:0 !important;padding:9px 12px 0 !important;font-size:10px !important;letter-spacing:.06em !important;top:0 !important}
+  .tabs a:first-child{margin-right:4px !important}
+  .tabs a:hover{transform:none}
+  .tag{display:none !important}
+  .cover{padding:22px 18px 20px !important;height:auto !important;clip-path:none !important}
+  .head{flex-wrap:wrap;gap:4px}
+  .head b{font-size:26px !important}
+  .body{grid-template-columns:minmax(0,1fr) !important}
+  .photo{justify-self:start}
+  .fields{grid-template-columns:minmax(0,1fr) !important}
+  .field{flex-wrap:wrap}
+  .scroller{background-image:
+    linear-gradient(90deg,transparent 0 18px,var(--margin) 18px 19px,transparent 19px),
+    repeating-linear-gradient(transparent 0 21px,var(--rule) 21px 22px,transparent 22px var(--lh)) !important}
+  .page{padding:0 14px 0 30px !important}
+  header{padding-top:var(--lh)}
+  .ledger .no{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="file">
+<nav class="tabs"><a href="index.html">Cover</a><a href="research.html">Economics</a><a href="cs.html" class="cur">CS &amp; AI</a><a href="software.html">Software</a><a href="maps.html">Maps</a><a href="cv.html">CV</a><a href="back.html" class="back">Reach out</a></nav>
+<main class="sheet">
+<svg class="tag" viewBox="0 0 64 260" aria-hidden="true">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="1.5" stdDeviation="1" flood-color="#5a4520" flood-opacity=".35"/></filter>
+    <radialGradient id="hole" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#cdbf9c"/><stop offset=".8" stop-color="#bfae86"/><stop offset="1" stop-color="#8f7d55"/></radialGradient>
+    <linearGradient id="tip" x1="0" x2="1"><stop offset="0" stop-color="#34457e"/><stop offset=".5" stop-color="#6576ad"/><stop offset="1" stop-color="#2f3f74"/></linearGradient>
+  </defs>
+  <!-- punched holes with a reinforcing ring -->
+  <g><circle cx="30" cy="40" r="9" fill="none" stroke="#e6dcc3" stroke-width="3"/><circle cx="30" cy="40" r="6.5" fill="url(#hole)"/>
+     <circle cx="30" cy="190" r="9" fill="none" stroke="#e6dcc3" stroke-width="3"/><circle cx="30" cy="190" r="6.5" fill="url(#hole)"/></g>
+  <g filter="url(#sh)" fill="none" stroke-linecap="round">
+    <!-- cord from each hole to the knot -->
+    <path d="M30 40 C 34 70, 40 95, 36 115" stroke="#1f2b57" stroke-width="3.6"/>
+    <path d="M30 190 C 34 160, 40 135, 36 117" stroke="#1f2b57" stroke-width="3.6"/>
+    <!-- bow loops -->
+    <path d="M36 116 C 58 96, 64 120, 37 117" stroke="#22305f" stroke-width="3.4"/>
+    <path d="M36 116 C 12 100, 8 126, 35 118" stroke="#22305f" stroke-width="3.4"/>
+    <!-- tails -->
+    <path d="M36 118 C 44 132, 52 140, 50 156" stroke="#22305f" stroke-width="3.2"/>
+    <path d="M35 118 C 26 134, 20 146, 22 160" stroke="#22305f" stroke-width="3.2"/>
+    <!-- twist texture -->
+    <path d="M30 40 C 34 70, 40 95, 36 115 M30 190 C 34 160, 40 135, 36 117 M36 118 C 44 132, 52 140, 50 156 M35 118 C 26 134, 20 146, 22 160" stroke="#3b4c85" stroke-width="1" stroke-dasharray="1.5 3"/>
+  </g>
+  <!-- knot -->
+  <ellipse cx="36" cy="117" rx="5" ry="4" fill="#1c274f" stroke="#33437a" stroke-width="1" filter="url(#sh)"/>
+  <!-- metal aglets -->
+  <rect x="47.5" y="154" width="5" height="15" rx="1.5" fill="url(#tip)" transform="rotate(-6 50 160)" filter="url(#sh)"/>
+  <rect x="19.5" y="158" width="5" height="15" rx="1.5" fill="url(#tip)" transform="rotate(8 22 165)" filter="url(#sh)"/>
+</svg>
+<svg class="more" viewBox="0 0 44 34" aria-hidden="true">
+  <defs><clipPath id="tri"><path d="M4 5 L40 4.5 L22.5 30 Z"/></clipPath></defs>
+  <g clip-path="url(#tri)" stroke="#24357f" stroke-width="1.1" stroke-linecap="round" opacity=".85">
+    <path d="M-4 10 L18 -6 M-4 16 L24 -4 M-2 21 L30 -3 M0 26 L36 -2 M2 31 L42 0 M6 35 L46 4 M12 37 L48 10 M18 38 L50 16"/>
+  </g>
+  <path d="M4 5 C 16 4.2, 28 5.2, 40 4.5 C 34 13, 28 21, 22.5 30 C 17 21.5, 10 13.5, 3.6 5.4" fill="none" stroke="#1c2e78" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<div class="scroller"><div class="page">
+<header>
+  <a class="name" href="index.html">Abhishek Arora</a>
+</header>
+
+
+<h2>Computer science &amp; AI</h2>
+<div class="ledger">
+  <div class="hd no">No.</div><div class="hd">Title / with</div><div class="hd st">Venue</div>
+  <div class="no">1</div>
+  <div><div class="ttl">American Stories: A Large-Scale Structured Text Dataset of Historical U.S. Newspapers</div><div class="by">with Melissa Dell, Jacob Carlson, Tom Bryan, Emily Silcock, Zejiang Shen, Luca D’Amico-Wong, Quan Le, Pablo Querubin, and Leander Heldring</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Code</a><a href="#">Dataset</a><a href="#">Model</a></div></div>
+  <div class="st"><span class="stamp">NeurIPS 2023</span></div>
+  <div class="no">2</div>
+  <div><div class="ttl">A Massive Scale Semantic Similarity Dataset of Historical English</div><div class="by">with Emily Silcock and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Dataset</a></div></div>
+  <div class="st"><span class="stamp">NeurIPS 2023</span></div>
+  <div class="no">3</div>
+  <div><div class="ttl">Newswire: A Large-Scale Structured Database of a Century of Historical News</div><div class="by">with Emily Silcock, Luca D’Amico-Wong, and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Dataset</a></div></div>
+  <div class="st"><span class="stamp">NeurIPS 2024</span></div>
+  <div class="no">4</div>
+  <div><div class="ttl">Quantifying Character Similarity with Vision Transformers</div><div class="by">with Xinmei Yang, Shao-Yu Jheng, and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Model</a></div></div>
+  <div class="st"><span class="stamp">EMNLP 2023</span></div>
+  <div class="no">5</div>
+  <div><div class="ttl">An Extensible, Open-Source Package for Efficiently Digitizing World Knowledge</div><div class="by">with Jacob Carlson, Tom Bryan, and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Code</a><a href="#">Models</a></div></div>
+  <div class="st"><span class="stamp">EMNLP 2023</span></div>
+  <div class="no">6</div>
+  <div><div class="ttl">Contrastive Entity Coreference and Disambiguation for Historical Texts</div><div class="by">with Emily Silcock, Leander Heldring, and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Model</a></div></div>
+  <div class="st"><span class="stamp">EMNLP 2024</span></div>
+  <div class="no">7</div>
+  <div><div class="ttl">LinkTransformer: A Unified Package for Record Linkage with Transformer Language Models</div><div class="by">with Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a><a href="#">Code</a><a href="#">Models</a><a href="#">pip install</a></div></div>
+  <div class="st"><span class="stamp">ACL 2024</span></div>
+  <div class="no">8</div>
+  <div><div class="ttl">News Deja Vu: Connecting Past and Present with Semantic Search</div><div class="by">with Brevin Franklin, Emily Silcock, Tom Bryan, and Melissa Dell</div>
+    <div class="lk"><a href="#">Paper</a></div></div>
+  <div class="st"><span class="stamp">NAACL 2024 Wksp</span></div>
+  <div class="no">9</div>
+  <div><div class="ttl">Linking Representations with Multimodal Contrastive Learning</div><div class="by">with Melissa Dell, Shao-Yu Jheng, and Xinmei Yang</div>
+    <div class="lk"><a href="#">Paper</a></div></div>
+  <div class="st"><span class="stamp">Working paper</span></div>
+  <div class="no">10</div>
+  <div><div class="ttl">Efficient Neural Georeferencing of Map Collections</div><div class="by">with Aditya Chhabra</div></div>
+  <div class="st"><span class="stamp">In progress</span></div>
+</div>
+
+<div class="end"></div>
+</div></div>
+</main>
+</div>
+<script>
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const idx=p=>Math.max(0,ORDER.indexOf(p.split('/').pop()||'index.html'));
+addEventListener('pagereveal',e=>{
+  if(!e.viewTransition) return;
+  const from=navigation.activation?.from?.url; if(!from) return;
+  if(idx(from)>idx(location.pathname)) document.documentElement.classList.add('back');
+  e.viewTransition.finished.then(()=>document.documentElement.classList.remove('back'));
+});
+</script>
+<script>
+(()=>{const sh=document.querySelector('.sheet'),sc=sh&&sh.querySelector('.scroller');if(!sc)return;
+const up=()=>sh.classList.toggle('can-scroll',sc.scrollHeight-sc.clientHeight-sc.scrollTop>8);
+sc.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);addEventListener('load',up);up();})();
+</script>
+<script>
+(()=>{
+const ORDER=['index.html','research.html','cs.html','software.html','maps.html','cv.html','back.html'];
+const here=location.pathname.split('/').pop()||'index.html', i=Math.max(0,ORDER.indexOf(here));
+const sc=document.querySelector('.scroller');
+const step=()=>sc?Math.round(sc.clientHeight*0.8/28)*28:0;
+const scrollBy=d=>sc&&sc.scrollBy({top:d,behavior:'smooth'});
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight'&&i<ORDER.length-1){e.preventDefault();location.href=ORDER[i+1];}
+  else if(e.key==='ArrowLeft'&&i>0){e.preventDefault();location.href=ORDER[i-1];}
+  else if(sc&&(e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey))){e.preventDefault();scrollBy(e.key==='ArrowDown'?56:step());}
+  else if(sc&&(e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey))){e.preventDefault();scrollBy(e.key==='ArrowUp'?-56:-step());}
+  else if(sc&&e.key==='End'){e.preventDefault();sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'});}
+  else if(sc&&e.key==='Home'){e.preventDefault();sc.scrollTo({top:0,behavior:'smooth'});}
+});
+const more=document.querySelector('.more');
+if(more&&sc){
+  more.setAttribute('role','button');more.setAttribute('tabindex','0');more.setAttribute('aria-label','Scroll down');
+  const go=()=>{const left=sc.scrollHeight-sc.clientHeight-sc.scrollTop; scrollBy(Math.min(step(),left));};
+  more.addEventListener('click',go);
+  more.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+}
+})();
+</script>
+</body>
+</html>
